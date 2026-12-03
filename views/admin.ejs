@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kontrollpanel | Julekalender</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Julekalender</a>
+      <form action="/logout" method="post">
+        <button class="button-small" type="submit">Logg ut</button>
+      </form>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <p class="eyebrow">Administrasjon</p>
+        <h1>Kontrollpanel</h1>
+        <p>Legg inn innhold, vurder svar og trekk en vinner.</p>
+      </section>
+
+      <section class="admin-card">
+        <h2>Registrerte brukere</h2>
+        <% if (users.length === 0) { %>
+          <p>Ingen brukere er registrert.</p>
+        <% } %>
+        <% users.forEach(function (user) { %>
+          <p><%= user.email %> — <%= user.role %></p>
+        <% }); %>
+      </section>
+
+      <% doors.forEach(function (door) { %>
+        <section class="admin-card">
+          <h2><%= door.title %></h2>
+          <form action="/admin/doors/<%= door.number %>" method="post" class="door-form">
+            <label for="title-<%= door.number %>">Tittel</label>
+            <input id="title-<%= door.number %>" name="title" value="<%= door.title %>" required>
+
+            <label for="date-<%= door.number %>">Åpningsdato</label>
+            <input id="date-<%= door.number %>" name="openDate" type="date" value="<%= door.openDate.toISOString().slice(0, 10) %>" required>
+
+            <label for="content-<%= door.number %>">Tekst</label>
+            <textarea id="content-<%= door.number %>" name="content" rows="3"><%= door.content %></textarea>
+
+            <label for="question-<%= door.number %>">Spørsmål</label>
+            <textarea id="question-<%= door.number %>" name="question" rows="2"><%= door.question %></textarea>
+
+            <label for="image-<%= door.number %>">Lenke til bilde (valgfritt)</label>
+            <input id="image-<%= door.number %>" name="imageUrl" type="url" value="<%= door.imageUrl %>">
+
+            <label for="video-<%= door.number %>">Lenke til video (valgfritt)</label>
+            <input id="video-<%= door.number %>" name="videoUrl" type="url" value="<%= door.videoUrl %>">
+
+            <button type="submit">Lagre luke</button>
+          </form>
+
+          <% if (door.winnerName) { %>
+            <p class="winner">Vinner: <%= door.winnerName %></p>
+          <% } else if (door.openDate <= now) { %>
+            <form action="/admin/doors/<%= door.number %>/draw-winner" method="post">
+              <button type="submit">Trekk vinner blant riktige svar</button>
+            </form>
+          <% } else { %>
+            <p class="notice">Vinner kan trekkes når luken har åpnet.</p>
+          <% } %>
+
+          <h3>Innsendte svar</h3>
+          <% const doorAnswers = answers.filter(function (answer) { return answer.doorNumber === door.number; }); %>
+          <% if (doorAnswers.length === 0) { %>
+            <p>Ingen svar ennå.</p>
+          <% } %>
+          <% doorAnswers.forEach(function (answer) { %>
+            <article class="answer">
+              <p><strong><%= answer.name %></strong> (<%= answer.email %>)</p>
+              <p><%= answer.text %></p>
+              <p>Status: <%= answer.isCorrect ? "Riktig" : "Ikke vurdert/riktig ennå" %></p>
+              <form action="/admin/answers/<%= answer._id %>" method="post" class="inline-form">
+                <label for="correct-<%= answer._id %>">Vurder svar</label>
+                <select id="correct-<%= answer._id %>" name="isCorrect">
+                  <option value="false" <%= answer.isCorrect ? "" : "selected" %>>Ikke riktig</option>
+                  <option value="true" <%= answer.isCorrect ? "selected" : "" %>>Riktig</option>
+                </select>
+                <button class="button-small" type="submit">Lagre</button>
+              </form>
+            </article>
+          <% }); %>
+        </section>
+      <% }); %>
+    </main>
+  </body>
+</html>

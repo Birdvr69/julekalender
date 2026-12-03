@@ -1,0 +1,90 @@
+body {
+  margin: 0;
+  background: #f5f2e9;
+  color: #23332b;
+  font-family: Arial, sans-serif;
+}
+
+a { color: #14583e; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  background: #174b37;
+}
+
+.topbar a { color: white; text-decoration: none; }
+.topbar-links { display: flex; gap: 1rem; }
+.topbar form { margin: 0; }
+.brand { font-weight: bold; }
+
+.page {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 2rem auto;
+}
+
+.narrow { max-width: 560px; }
+.intro { margin-bottom: 2rem; text-align: center; }
+.eyebrow { color: #9c3d32; font-weight: bold; }
+h1, .admin-card h2 { color: #174b37; }
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.door-card, .content-card, .admin-card {
+  margin: 1rem 0;
+  padding: 1.25rem;
+  border: 1px solid #d5dfd7;
+  border-radius: 10px;
+  background: white;
+}
+
+.door-card { text-align: center; }
+.door-number { display: grid; gap: 0.4rem; color: #174b37; text-decoration: none; }
+.door-number span { font-size: 2rem; font-weight: bold; }
+.is-locked { background: #e6e9e2; color: #555; }
+.is-locked .door-number { color: #555; }
+.winner { color: #8b332c; font-weight: bold; }
+.story { white-space: pre-wrap; }
+.door-image { max-width: 100%; }
+.question { margin-top: 2rem; border-top: 1px solid #d5dfd7; }
+
+form { display: grid; gap: 0.6rem; margin: 1rem 0; }
+
+input, textarea, select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #87978b;
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea { resize: vertical; }
+
+button {
+  width: fit-content;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #174b37;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button-small { padding: 0.45rem 0.7rem; }
+.answer { padding: 1rem; border-left: 4px solid #d6a64f; background: #f8f6f0; }
+.answer p { overflow-wrap: anywhere; }
+.inline-form { grid-template-columns: 1fr 1fr auto; align-items: end; }
+.success { color: #14583e; }
+.error { color: #a12626; }
+.notice { padding: 0.8rem; background: #f8f1dc; }
+
+@media (max-width: 700px) {
+  .calendar { grid-template-columns: repeat(2, 1fr); }
+  .inline-form { grid-template-columns: 1fr; }
+}

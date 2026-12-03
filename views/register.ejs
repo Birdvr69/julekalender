@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrer bruker | Julekalender</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Julekalender</a>
+      <a href="/login">Logg inn</a>
+    </header>
+    <main class="page narrow">
+      <section class="content-card">
+        <h1>Registrer bruker</h1>
+        <% if (error) { %><p class="error"><%= error %></p><% } %>
+        <form action="/register-user" method="post">
+          <label for="email">AFK-e-post</label>
+          <input id="email" name="email" type="email" placeholder="navn@afk.no"
+            pattern=".+@afk\.no" required>
+          <label for="password">Passord (minst 8 tegn)</label>
+          <input id="password" name="password" type="password" minlength="8" required>
+          <label for="repeatpassword">Gjenta passord</label>
+          <input id="repeatpassword" name="repeatpassword" type="password" minlength="8" required>
+          <button type="submit">Registrer deg</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

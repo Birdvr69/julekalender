@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Logg inn | Julekalender</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Julekalender</a>
+      <a href="/register-user">Registrer deg</a>
+    </header>
+    <main class="page narrow">
+      <section class="content-card">
+        <h1>Logg inn</h1>
+        <% if (error) { %><p class="error"><%= error %></p><% } %>
+        <form action="/login" method="post">
+          <label for="email">E-post</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="password">Passord</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button type="submit">Logg inn</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

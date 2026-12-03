@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Julekalender</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Julekalender</a>
+      <nav class="topbar-links" aria-label="Hovedmeny">
+        <a href="/register-user">Registrer deg</a>
+        <a href="/login">Logg inn</a>
+        <a href="/admin">Admin</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <p class="eyebrow">Desember sammen</p>
+        <h1>Julekalender</h1>
+        <p>En ny luke åpner seg hver dag. Kom tilbake når dagens luke er klar!</p>
+      </section>
+
+      <section class="calendar" aria-label="Julekalenderens luker">
+        <% doors.forEach(function (door) { %>
+          <% const isOpen = door.openDate <= now; %>
+          <article class="door-card <%= isOpen ? 'is-open' : 'is-locked' %>">
+            <% if (isOpen) { %>
+              <a class="door-number" href="/door/<%= door.number %>" aria-label="Åpne <%= door.title %>">
+                <span><%= door.number %></span>
+                <strong><%= door.title %></strong>
+              </a>
+            <% } else { %>
+              <div class="door-number" aria-label="<%= door.title %> er låst">
+                <span><%= door.number %></span>
+                <strong>Låst</strong>
+              </div>
+            <% } %>
+            <% if (door.winnerName) { %>
+              <p class="winner">Vinner: <%= door.winnerName %></p>
+            <% } %>
+          </article>
+        <% }); %>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= door.title %> | Julekalender</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Julekalender</a>
+      <nav class="topbar-links">
+        <a href="/">Alle luker</a>
+        <form action="/logout" method="post">
+          <button type="submit">Logg ut</button>
+        </form>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article class="content-card">
+        <p class="eyebrow">Luke <%= door.number %></p>
+        <h1><%= door.title %></h1>
+        <% if (door.content) { %>
+          <p class="story"><%= door.content %></p>
+        <% } %>
+        <% if (door.imageUrl) { %>
+          <img class="door-image" src="<%= door.imageUrl %>" alt="Bilde til <%= door.title %>">
+        <% } %>
+        <% if (door.videoUrl) { %>
+          <p><a href="<%= door.videoUrl %>" target="_blank" rel="noopener noreferrer">Se dagens video</a></p>
+        <% } %>
+
+        <% if (door.question) { %>
+          <section class="question">
+            <h2>Dagens spørsmål</h2>
+            <p><%= door.question %></p>
+            <form action="/door/<%= door.number %>/answers" method="post">
+              <p>Innlogging kreves for å sende inn et svar.</p>
+              <a href="/login">Logg inn</a>
+              <label for="name">Navn</label>
+              <input id="name" name="name" autocomplete="name" required>
+
+              <label for="answer">Svaret ditt</label>
+              <textarea id="answer" name="answer" rows="4" required></textarea>
+
+              <button type="submit">Send svar</button>
+            </form>
+            <% if (message) { %>
+              <p class="success" role="status"><%= message %></p>
+            <% } %>
+          </section>
+        <% } else { %>
+          <p class="notice">Det er ikke lagt inn et spørsmål for denne luken ennå.</p>
+        <% } %>
+
+        <% if (door.winnerName) { %>
+          <p class="winner">Vinner: <%= door.winnerName %></p>
+        <% } %>
+      </article>
+    </main>
+  </body>
+</html>
